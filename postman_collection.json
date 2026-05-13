@@ -1,0 +1,184 @@
+{
+  "info": {
+    "name": "TP Microservices",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "gateway",
+      "value": "http://localhost:3000"
+    }
+  ],
+  "item": [
+    {
+      "name": "Catalog Service",
+      "item": [
+        {
+          "name": "List all products",
+          "request": {
+            "method": "GET",
+            "url": "{{gateway}}/catalog/products"
+          }
+        },
+        {
+          "name": "Get product by id",
+          "request": {
+            "method": "GET",
+            "url": "{{gateway}}/catalog/products/1"
+          }
+        },
+        {
+          "name": "Create product",
+          "request": {
+            "method": "POST",
+            "url": "{{gateway}}/catalog/products",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Monitor\",\n  \"price\": 300,\n  \"stock\": 15\n}"
+            }
+          }
+        },
+        {
+          "name": "Update product",
+          "request": {
+            "method": "PATCH",
+            "url": "{{gateway}}/catalog/products/1",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"price\": 999\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete product",
+          "request": {
+            "method": "DELETE",
+            "url": "{{gateway}}/catalog/products/4"
+          }
+        },
+        {
+          "name": "Create product — validation fail (bad data)",
+          "request": {
+            "method": "POST",
+            "url": "{{gateway}}/catalog/products",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"\",\n  \"price\": -10,\n  \"stock\": -5\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Order Service",
+      "item": [
+        {
+          "name": "Create order — valid",
+          "request": {
+            "method": "POST",
+            "url": "{{gateway}}/orders/orders",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productId\": 1,\n  \"quantity\": 2,\n  \"customerEmail\": \"client@test.com\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Create order — insufficient stock",
+          "request": {
+            "method": "POST",
+            "url": "{{gateway}}/orders/orders",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productId\": 1,\n  \"quantity\": 9999,\n  \"customerEmail\": \"client@test.com\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Create order — invalid email",
+          "request": {
+            "method": "POST",
+            "url": "{{gateway}}/orders/orders",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productId\": 1,\n  \"quantity\": 1,\n  \"customerEmail\": \"notanemail\"\n}"
+            }
+          }
+        },
+        {
+          "name": "List all orders",
+          "request": {
+            "method": "GET",
+            "url": "{{gateway}}/orders/orders"
+          }
+        },
+        {
+          "name": "Get order by id",
+          "request": {
+            "method": "GET",
+            "url": "{{gateway}}/orders/orders/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "GraphQL — Query Service",
+      "item": [
+        {
+          "name": "Get all products",
+          "request": {
+            "method": "POST",
+            "url": "{{gateway}}/graphql/graphql",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"{ products { id name price stock } }\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get all orders",
+          "request": {
+            "method": "POST",
+            "url": "{{gateway}}/graphql/graphql",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"{ orders { id productId quantity status customerEmail } }\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get order by id",
+          "request": {
+            "method": "POST",
+            "url": "{{gateway}}/graphql/graphql",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"{ orderById(id: \\\"1\\\") { id productId quantity status customerEmail } }\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get products — partial fields only",
+          "request": {
+            "method": "POST",
+            "url": "{{gateway}}/graphql/graphql",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"{ products { name price } }\"\n}"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
