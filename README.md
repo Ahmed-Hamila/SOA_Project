@@ -1,5 +1,11 @@
 # tp-microservices
 
+A containerized microservices architecture with multiple communication protocols (REST, gRPC, GraphQL, Kafka).
+
+## Overview
+
+All services are containerized using Docker and orchestrated via Docker Compose. You can start the entire system with a single command.
+
 ## Ports
 | Service              | Port  | Protocol  |
 |----------------------|-------|-----------|
@@ -12,12 +18,67 @@
 | Kafka                | 9092  | Kafka     |
 | Zookeeper            | 2181  | —         |
 
-## Start infrastructure
+## Getting Started
+
+### Prerequisites
+- Docker and Docker Compose, or Podman and Podman Compose
+- Postman (for testing REST and GraphQL endpoints)
+
+### Start All Services
+
+Start the containerized microservices and infrastructure:
+
+```fish
+docker-compose up -d
+```
+
+Or if using Podman:
 ```fish
 podman-compose up -d
 ```
 
-## Start a service (example)
+This automatically starts all services, Kafka, and Zookeeper in isolated containers.
+
+### Stop All Services
+
+```fish
+docker-compose down
+```
+
+Or with Podman:
+```fish
+podman-compose down
+```
+
+## Testing the Services
+
+### Using Postman
+A pre-configured Postman collection (`postman_collection.json`) is included with all API endpoints for:
+- Catalog operations (REST)
+- Order operations (REST)
+- GraphQL queries (query-service)
+
+Import `postman_collection.json` into Postman to test the APIs.
+
+### Manual Testing with curl
+
+```fish
+# Catalog Service (REST)
+curl http://localhost:3001/products
+
+# Order Service (REST)
+curl http://localhost:3002/orders
+
+# Query Service (GraphQL)
+curl -X POST http://localhost:3004/graphql \
+  -H "Content-Type: application/json" \
+  -d '{"query": "{ products { id name } }"}'
+```
+
+## Development
+
+To develop a service locally while running others in containers, start containers without the service you want to modify:
+
 ```fish
 cd catalog-service && npm run start:dev
 ```
@@ -54,3 +115,5 @@ flexible endpoint.
 The gateway provides a single entry point at port 3000, hiding the internal
 service topology from the client. It handles routing, and in a production system
 would also handle authentication, rate limiting, and logging in one place.
+
+
