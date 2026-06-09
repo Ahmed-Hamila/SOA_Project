@@ -1,4 +1,4 @@
-# tp-microservices
+# Order & stock management System
 
 A containerized microservices architecture with multiple communication protocols (REST, gRPC, GraphQL, Kafka).
 
